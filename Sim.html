@@ -78,6 +78,7 @@
   }
   .polaroid:hover { transform: rotate(0deg) scale(1.04); z-index: 3; }
   .polaroid::before {
+    z-index: 2;
     content: ""; position: absolute; top: -12px; left: 50%; width: 76px; height: 24px;
     transform: translateX(-50%) rotate(-4deg); background: var(--fita);
   }
@@ -94,6 +95,32 @@
   .polaroid.selo-postal { background: transparent; box-shadow: none; padding: 0; }
   .polaroid.selo-postal .foto { border: 14px solid #fff; border-radius: 4px; box-shadow: 0 14px 30px rgba(176,40,100,.25); }
   .polaroid.selo-postal p { margin-top: 10px; }
+
+  /* vídeo */
+  .filme {
+    position: relative; z-index: 3; margin: 34px auto 0; max-width: 300px;
+    padding: 14px 14px 16px; background: #fff;
+    box-shadow: 0 14px 30px rgba(176, 40, 100, .25);
+    transform: rotate(-1deg);
+  }
+  .filme::before, .filme::after {
+    content: ""; position: absolute; top: -10px; width: 76px; height: 24px;
+    background: var(--fita); z-index: 2; pointer-events: none;
+  }
+  .filme::before { left: -22px; transform: rotate(-38deg); }
+  .filme::after { right: -22px; transform: rotate(38deg); }
+  .tela {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    background: repeating-linear-gradient(45deg, #ffe3ee, #ffe3ee 10px, #ffd3e3 10px, #ffd3e3 20px);
+  }
+  .tela::after {
+    content: "seu vídeo aqui"; position: absolute; font-family: 'Caveat', cursive; font-size: 1.3rem; color: #c0708f;
+  }
+  .tela video {
+    position: relative; z-index: 1; display: block; width: 100%;
+    aspect-ratio: auto 9 / 16; height: auto;
+  }
+  .filme figcaption { margin-top: 12px; text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; color: var(--framboesa); }
 
   /* frases */
   .lista { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
@@ -154,6 +181,15 @@
 
     <section class="fotos" id="fotos"></section>
 
+    <h2></h2>
+    <p class="legenda-secao"></p>
+    <figure class="filme">
+      <div class="tela">
+        <video id="video" src="video.mp4#t=0.1" controls playsinline preload="metadata"></video>
+      </div>
+      <figcaption>ablublublé</figcaption>
+    </figure>
+
     <h2>Jogos</h2>
     <p class="legenda-secao"></p>
     <section class="lista" id="jogos"></section>
@@ -174,27 +210,30 @@
       ['foto2.png', ''],
       ['foto3.png', ''],
       ['foto4.png', ''],
+      ['foto5.png', ''],
+      ['foto6.png', ''],
+      ['foto7.png', ''],
+      ['foto8.png', ''],
     ];
 
     const jogos = [
-      ['Hollow Knight', 'Mesmo perdida em Hallownest, eu acharia o caminho até você.'],
-      ['Celeste', 'A montanha é difícil, mas do seu lado até o morango parece fácil de pegar.'],
-      ['God of War', 'Eu enfrentava até os deuses pra te proteger, mas prefiro um abraço.'],
-      ['Sonic', 'Corro na velocidade do som, mas sempre volto pra você.'],
-      ['Devil May Cry', 'Nosso amor é estilo SSS: nunca perde o combo.']
+      ['Hollow Knight', 'Mesmo perdida em Hallownest, eu acharia o caminho até você e me abrigaria em seu abraço.'],
+      ['Celeste', 'A vida tem suas montanhas, mas ter você ao meu lado faz qualquer subida valer a pena, e se eu tiver de escalar uma inteira só pra te ver sorrir, assim eu faria, pois você é o meu prêmio mais valioso.'],
+      ['God of War', 'Eu enfrentava todo o Olimpo, e morreria pra te proteger, mas prefiro viver em seus braços.'],
+      ['Sonic', 'mesmo em todas as dimensões meu mundo passa rápido, mas é sempre em seu beijo que encontro meu abrigo.'],
+      ['Devil May Cry', 'até um demônio aprende a amar quando acha a pessoa certa, e você? mesmo nos dias mais sombrios ilumina meu dia com seu sorriso.']
     ];
 
     const animes = [
-      ['Bleach', 'Minha alma é sua, até na Soul Society.'],
-      ['Soul Eater', 'Ressonância de almas perfeita: eu e você.'],
-      ['JoJo', 'Minha aventura mais bizarra é te amar, e eu adoro.'],
-      ['Bocchi the Rock!', 'Tímido ou não, meu coração faz solo de guitarra por você.'],
+      ['Bleach', 'Se eu tivesse cinco vidas diferentes, em todas elas eu me apaixonaria novamente por ti, pois não importa o mundo ou o tamanho da tempestade, vou sempre estar lá para te proteger.'],
+      ['Soul Eater', 'A melhor parte do meu dia é quando a gente se encontra e tudo simplesmente entra em sintonia, até parece que nossas almas batem exatamente no mesmo ritmo pois não importa o tamanho do caos lá fora, com você eu sei que sempre vou ter alguém pra confiar de olhos fechados.'],
+      ['JoJo', 'Dizem que o usuário de Stand pode ser qualquer um ainda bem que o destino me atraiu logo pro único esquisito que eu quero na minha vida.'],
+      ['Bocchi the Rock!', 'Às vezes a minha timidez me dá vontade de me esconder numa caixa, mas perto de você tudo fica leve e eu me sinto segura.'],
     ];
 
     const rot = i => ((i * 37) % 7 - 3) * 0.9;
-
     document.getElementById('fotos').innerHTML = fotos.map(([src, leg], i) => `
-      <figure class="polaroid ${i === 2 ? 'selo-postal' : ''}" style="--r:${rot(i)}deg">
+      <figure class="polaroid" style="--r:${rot(i)}deg">
         <div class="foto"><img data-base="${src.replace(/\.[^.]+$/, '')}" alt="${leg}" onerror="proxima(this)"></div>
         <p>${leg}</p>
       </figure>`).join('');
@@ -229,14 +268,27 @@
 
     function retomar() {
       if (salvo && audio.duration) audio.currentTime = salvo % audio.duration;
-      audio.play().catch(() => {});
+      if (video.paused) audio.play().catch(() => {});
     }
+
+    /* a música pausa enquanto o vídeo toca e volta depois */
+    const video = document.getElementById('video');
+    let voltarMusica = false;
+    video.addEventListener('play', () => {
+      if (!audio.paused) { voltarMusica = true; audio.pause(); }
+    });
+    function devolverMusica() {
+      if (voltarMusica) { voltarMusica = false; audio.play().catch(() => {}); }
+    }
+    video.addEventListener('pause', devolverMusica);
+    video.addEventListener('ended', devolverMusica);
+
     if (audio.readyState >= 1) retomar();
     else audio.addEventListener('loadedmetadata', retomar, { once: true });
 
     /* se o navegador bloquear o autoplay, toca no primeiro toque na tela */
-    document.addEventListener('pointerdown', () => {
-      if (audio.paused) audio.play().catch(() => {});
+    document.addEventListener('pointerdown', e => {
+      if (e.target !== video && audio.paused && video.paused) audio.play().catch(() => {});
     }, { once: true });
 
     /* guarda o tempo atual */
@@ -246,6 +298,8 @@
 
     botao.addEventListener('click', e => {
       e.stopPropagation();
+      voltarMusica = false;
+      video.pause();
       audio.paused ? audio.play().catch(() => {}) : audio.pause();
     });
 
